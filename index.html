@@ -14138,3 +14138,11 @@ new MutationObserver(function(){document.querySelectorAll('[class*="iubenda"],[i
 <script id="aluma-fix2-js">
 (function(){function apply(){document.querySelectorAll('[style]').forEach(function(e){var st=e.getAttribute('style')||'';if(/filter\s*:\s*blur/.test(st))e.style.filter='none';if(/opacity\s*:\s*0(?![\d.])/.test(st)||/translate\(0(?:px)?,\s*-?(100|120)%\)/.test(st))e.style.transform='none';});}apply();[700,1900,3200].forEach(function(t){setTimeout(apply,t);});var btn=document.querySelector('.menu-button'),menu=document.querySelector('.mobile-menu');if(btn&&menu){btn.addEventListener('click',function(){var o=menu.classList.toggle('aluma-open');btn.setAttribute('aria-expanded',o);});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aluma-open');});});}})();
 </script>
+
+<style id="aluma-fix3">
+@media(min-width:64em){.mobile-menu{display:flex!important;flex-direction:row!important;align-items:center!important;gap:30px!important;padding:0!important}.mobile-menu a,.mobile-menu button{font-size:14px!important;line-height:1!important;color:var(--header-color,#1a1a1a)!important;background:none!important;border:0!important;padding:0!important;cursor:pointer}.mobile-menu .locale-switcher-mobile,.mobile-menu nav{display:none!important}}
+.fullscreen-gallery{height:100vh!important}.fullscreen-gallery__slide:not(:first-child){display:none!important}.fullscreen-gallery__title-col{height:auto!important}.fullscreen-gallery__title-item{height:auto!important}.fullscreen-gallery__title-item:not(:first-child),.fullscreen-gallery__description:not(:first-child){display:none!important}.fullscreen-gallery__desc-wrap{height:auto!important}
+</style>
+<script id="aluma-fix3-js">
+(function(){function apply(){document.querySelectorAll('[style]').forEach(function(e){var st=e.getAttribute('style')||'';if(/scaleY\(0\)/.test(st)||/translate\(0(?:px|%)?,\s*-?(100|120)%\)/.test(st))e.style.transform='none';});}apply();[700,1900,3200].forEach(function(t){setTimeout(apply,t);});})();
+</script>
