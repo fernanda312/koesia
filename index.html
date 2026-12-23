@@ -14131,3 +14131,10 @@ new MutationObserver(function(){document.querySelectorAll('[class*="iubenda"],[i
 })();
 </script>
 </body></html>
+<style id="aluma-fix2">
+@media(min-width:64em){.header-container{width:100%!important}.mobile-menu{clip-path:none!important;height:auto!important;width:auto!important;left:auto!important;right:28px!important;top:24px!important;background:transparent!important;pointer-events:auto!important;overflow:visible!important}.mobile-menu nav{display:flex!important;flex-direction:row!important;gap:30px!important;align-items:center!important;padding:0!important;margin:0!important}.mobile-menu a{font-size:14px!important;line-height:1!important;color:var(--header-color,#1a1a1a)!important}.mobile-menu .locale-switcher-mobile{display:none!important}}
+@media(max-width:63.99em){.mobile-menu{clip-path:inset(100% 0 0 0)!important;pointer-events:none!important;transition:clip-path .45s ease!important}.mobile-menu.aluma-open{clip-path:inset(0 0 0 0)!important;pointer-events:auto!important;background:#faf5eb!important}}
+</style>
+<script id="aluma-fix2-js">
+(function(){function apply(){document.querySelectorAll('[style]').forEach(function(e){var st=e.getAttribute('style')||'';if(/filter\s*:\s*blur/.test(st))e.style.filter='none';if(/opacity\s*:\s*0(?![\d.])/.test(st)||/translate\(0(?:px)?,\s*-?(100|120)%\)/.test(st))e.style.transform='none';});}apply();[700,1900,3200].forEach(function(t){setTimeout(apply,t);});var btn=document.querySelector('.menu-button'),menu=document.querySelector('.mobile-menu');if(btn&&menu){btn.addEventListener('click',function(){var o=menu.classList.toggle('aluma-open');btn.setAttribute('aria-expanded',o);});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aluma-open');});});}})();
+</script>
