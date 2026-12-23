@@ -14193,3 +14193,72 @@ apply();[700,1900,3200].forEach(function(t){setTimeout(apply,t)});
 .aluma-products--side{grid-template-columns:1fr 1fr;grid-column:1/-1;grid-row:auto;margin-top:32px}
 @media(min-width:64em){.aluma-products--side{grid-column:1/7;grid-row:4;margin-top:0}}
 </style>
+<script src="supabase.js"></script>
+<style id="aluma-fix9">
+.marquee-gallery__thumb{height:152px!important;min-width:132px!important}
+.aluma-product img{aspect-ratio:1/1}
+.aluma-add{margin-top:10px;width:100%;min-height:44px;background:#222;color:#f4f1e8;border:0;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.aluma-add:active{transform:scale(.98)}
+#aluma-bar{position:fixed;right:12px;bottom:12px;z-index:9998;display:flex;gap:8px}
+#aluma-bar button,#aluma-bar a{min-height:40px;padding:10px 14px;border-radius:999px;border:1px solid rgba(244,241,232,.7);background:rgba(24,24,20,.92);color:#f4f1e8;font:600 12px system-ui;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:grid;place-items:center}
+#aluma-drawer{position:fixed;inset:auto 0 0 0;z-index:9999;background:#f7f3ea;color:#222;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 -12px 40px rgba(0,0,0,.25);font-family:system-ui}
+#aluma-drawer[hidden]{display:none}
+#aluma-drawer h2{margin:0 40px 16px 0;font-weight:500}
+#aluma-close{position:absolute;right:14px;top:12px;width:44px;height:44px;border:0;background:#222;color:#fff;border-radius:50%;font-size:20px;cursor:pointer}
+.aluma-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ddd}
+.aluma-row button{min-width:40px;min-height:40px;cursor:pointer}
+#aluma-drawer input,#aluma-drawer textarea,#aluma-drawer select{width:100%;padding:13px;margin:7px 0;box-sizing:border-box;font:inherit;border:1px solid #bbb;background:#fff}
+#aluma-drawer .primary{width:100%;min-height:50px;background:#222;color:#fff;border:0;cursor:pointer;text-transform:uppercase;letter-spacing:.1em;margin-top:10px}
+#aluma-msgs{display:grid;gap:8px;margin:12px 0}.aluma-msg{background:#fff;padding:10px 12px;max-width:85%}.aluma-msg.me{justify-self:end;background:#222;color:#fff}
+@media(min-width:64em){#aluma-drawer{left:auto;width:460px;top:0;max-height:none}.marquee-gallery__thumb{height:168px!important;min-width:148px!important}}
+</style>
+<script id="aluma-fix9-js">
+(function(){
+var PRICES={'K_CODE':48500,'K_ALIS':62000,'K_UP':55500,'K_ERN':58000,'K_AIR':39500,'K_LINE':44000,'K_NOW':51000,'K_LUX':36500,'K_FLOW':33000,'K_BUCLÈ':29500,'K_DOT':18500};
+var cart=[];try{cart=JSON.parse(localStorage.aluma_cart||'[]')}catch(e){}
+function money(v){return v.toLocaleString('pt-MZ')+' MT'}
+function save(){localStorage.aluma_cart=JSON.stringify(cart);var b=document.getElementById('aluma-saco');if(b)b.textContent='Saco ('+cart.reduce(function(s,i){return s+i.qty},0)+')';}
+function add(name,price){var f=cart.find(function(i){return i.name===name});if(f)f.qty++;else cart.push({name:name,price:price,qty:1});save();openDrawer('saco');}
+var bar=document.createElement('div');bar.id='aluma-bar';bar.innerHTML='<a href="conta.html">Conta</a><button type="button" id="aluma-chat">Chat</button><button type="button" id="aluma-saco">Saco (0)</button>';document.body.appendChild(bar);
+var drawer=document.createElement('section');drawer.id='aluma-drawer';drawer.hidden=true;drawer.setAttribute('aria-live','polite');document.body.appendChild(drawer);
+function close(){drawer.hidden=true}
+function openDrawer(kind){
+ drawer.hidden=false;
+ if(kind==='chat'){
+  drawer.innerHTML='<button id="aluma-close" aria-label="Fechar">×</button><h2>Chat ALUMA</h2><div id="aluma-msgs"></div><form id="aluma-chat-form"><input name="nome" required placeholder="O teu nome"><textarea name="texto" required placeholder="A tua mensagem" rows="3"></textarea><button class="primary">Enviar mensagem</button></form><p id="aluma-status"></p>';
+  loadChat();
+  document.getElementById('aluma-chat-form').onsubmit=async function(e){e.preventDefault();var fd=new FormData(e.target);if(!localStorage.aluma_conv)localStorage.aluma_conv='c'+Date.now();var st=document.getElementById('aluma-status');st.textContent='A enviar…';try{await api('/rest/v1/site_chat_messages','POST',{site:SITE,conversation:localStorage.aluma_conv,sender:'cliente',message:fd.get('nome')+': '+fd.get('texto')});st.textContent='Mensagem enviada. Obrigado.';e.target.reset();loadChat();}catch(err){st.textContent='Erro: '+err.message;}};
+ }else{
+  var total=cart.reduce(function(s,i){return s+i.price*i.qty},0);
+  drawer.innerHTML='<button id="aluma-close" aria-label="Fechar">×</button><h2>Saco</h2>'+(cart.length?cart.map(function(i,idx){return '<div class="aluma-row"><span>'+i.name+'<br><small>'+money(i.price)+'</small></span><span><button data-dec="'+idx+'">−</button> '+i.qty+' <button data-inc="'+idx+'">+</button></span><strong>'+money(i.price*i.qty)+'</strong></div>'}).join(''):'<p>O saco está vazio. Escolhe um produto e toca em Adicionar.</p>')+'<div class="aluma-row"><strong>Total</strong><strong>'+money(total)+'</strong></div>'+(cart.length?'<form id="aluma-checkout"><input name="nome" required placeholder="Nome completo"><input name="telefone" required inputmode="tel" placeholder="Telefone / M-Pesa"><input name="email" type="email" placeholder="E-mail"><input name="endereco" placeholder="Endereço de entrega"><select name="forma"><option>M-Pesa</option><option>Transferência</option><option>Pagamento na entrega</option></select><button class="primary">Finalizar encomenda</button></form><p id="aluma-status">Pagamento pendente, sem cobrança automática.</p>':'');
+  drawer.querySelectorAll('[data-inc]').forEach(function(b){b.onclick=function(){cart[+b.dataset.inc].qty++;save();openDrawer('saco')}});
+  drawer.querySelectorAll('[data-dec]').forEach(function(b){b.onclick=function(){var i=+b.dataset.dec;cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);save();openDrawer('saco')}});
+  var form=document.getElementById('aluma-checkout');
+  if(form)form.onsubmit=async function(e){e.preventDefault();var fd=new FormData(form);var st=document.getElementById('aluma-status');st.textContent='A registar…';try{var items=cart.map(function(i){return{name:i.name,price:i.price,qty:i.qty}});var n=await saveOrder(items,fd.get('nome'),fd.get('telefone'),fd.get('email'),fd.get('endereco'),total,fd.get('forma'),'');cart=[];save();drawer.innerHTML='<button id="aluma-close" aria-label="Fechar">×</button><h2>Encomenda registada</h2><p>Pedido <b>'+n+'</b> registado. Pagamento '+fd.get('forma')+' pendente, sem cobrança automática. Vamos confirmar contigo.</p>';document.getElementById('aluma-close').onclick=close;}catch(err){st.textContent='Erro ao registar: '+err.message;}};
+ }
+ document.getElementById('aluma-close').onclick=close;
+}
+async function loadChat(){var box=document.getElementById('aluma-msgs');if(!box||!localStorage.aluma_conv)return;try{var rows=await api('/rest/v1/rpc/get_site_chat_messages','POST',{p_site:SITE,p_conversation:localStorage.aluma_conv});if(Array.isArray(rows))box.innerHTML=rows.map(function(r){return '<div class="aluma-msg '+(r.sender==='cliente'?'me':'')+'">'+String(r.message||'').replace(/</g,'&lt;')+'</div>'}).join('');}catch(e){}}
+document.getElementById('aluma-saco').onclick=function(){openDrawer('saco')};
+document.getElementById('aluma-chat').onclick=function(){openDrawer('chat')};
+function enhance(){
+ document.querySelectorAll('.aluma-product').forEach(function(card){
+  if(card.querySelector('.aluma-add'))return;
+  var cap=card.querySelector('figcaption');if(!cap)return;
+  var name=(cap.querySelector('span')||{}).textContent||'Produto';
+  var priceText=(cap.querySelector('strong')||{}).textContent||'';
+  var price=parseInt(priceText.replace(/\D/g,''),10)||0;
+  var b=document.createElement('button');b.type='button';b.className='aluma-add';b.textContent='Adicionar ao saco';b.onclick=function(){add(name.trim(),price)};card.appendChild(b);
+ });
+ document.querySelectorAll('.marquee-gallery__thumb').forEach(function(t){
+  if(t.dataset.aluma)return;t.dataset.aluma='1';
+  t.addEventListener('click',function(){var img=t.querySelector('img');var alt=img?img.alt:'';var price=PRICES[alt];if(price)add(alt,price);});
+ });
+ document.querySelectorAll('a[href="#"],a[href=""]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var form=document.querySelector('form.form-builder');if(form)form.scrollIntoView({behavior:'smooth'});});});
+}
+enhance();[700,1900,3200].forEach(function(t){setTimeout(enhance,t)});save();
+var form=document.querySelector('form.form-builder');
+if(form&&!form.dataset.aluma){form.dataset.aluma='1';form.addEventListener('submit',async function(e){e.preventDefault();var fd=new FormData(form);var nome=((fd.get('nome')||'')+' '+(fd.get('cognome')||'')).trim();var email=fd.get('email')||fd.get('eMail')||'';var phone=fd.get('telefone')||fd.get('telefono')||fd.get('phone')||'';var notes=Array.from(fd.entries()).map(function(x){return x[0]+': '+x[1]}).join(' | ');var btn=form.querySelector('button[type="submit"],button');var old=btn?btn.textContent:'';if(btn)btn.textContent='A enviar…';try{var n=await saveOrder([{name:'Pedido de catálogo / contacto',price:0,qty:1}],nome||'Cliente ALUMA',phone||'sem telefone',email,'',0,'Contacto',notes);alert('Pedido registado: '+n+'. Obrigado, vamos responder.');form.reset();}catch(err){alert('Erro ao enviar: '+err.message);}if(btn)btn.textContent=old;});}
+})();
+</script>
+
