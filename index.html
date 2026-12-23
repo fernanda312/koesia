@@ -14125,6 +14125,36 @@ setTimeout(clean,600);setTimeout(clean,1800);
 new MutationObserver(function(){document.querySelectorAll('[class*="iubenda"],[id*="iubenda"]').forEach(function(e){e.remove()})}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="aluma-fix10">.aluma-product{cursor:pointer}</style>
+<script id="aluma-fix10-js">
+(function(){
+function codeOf(s){s=(s||'').toUpperCase();var m=s.match(/K_(CODE|ALIS|UP|ERN|AIR|LINE|NOW|LUX|FLOW|BUCLÈ|BUCLE|DOT)/);return m?('K_'+m[1].replace('BUCLE','BUCLÈ')):null}
+function go(c){if(c)location.href='produto.html?p='+encodeURIComponent(c)}
+function logged(){return !!localStorage.aluma_token}
+function gate(e){if(!logged()){e.preventDefault();e.stopPropagation();location.href='conta.html?next='+encodeURIComponent(location.pathname.split('/').pop()+'#saco');return true}return false}
+// product clicks -> product page (capture, before add-to-cart handlers on thumbs)
+document.addEventListener('click',function(e){
+ var card=e.target.closest('.aluma-product');
+ if(card&&!e.target.closest('.aluma-add')){go(codeOf(card.textContent));return}
+ var th=e.target.closest('.marquee-gallery__thumb');
+ if(th){e.preventDefault();e.stopPropagation();var img=th.querySelector('img');go(codeOf(img?img.alt:''));return}
+ var a=e.target.closest('a');
+ if(a){var h=a.getAttribute('href')||'';
+   if(/collezioni|essenza/.test(h)){e.preventDefault();go(codeOf(h.replace('-','_'))||'K_ALIS');return}
+   if(/koesia|iubenda|we-go|jdrucker|masstort|ourgoldguy|sexcams/.test(h)){e.preventDefault();location.href='conta.html';return}
+   if(h==='#'||h===''){e.preventDefault();var f=document.querySelector('form.form-builder');if(f)f.scrollIntoView({behavior:'smooth'});return}
+ }
+ if(e.target.closest('#aluma-chat')){gate(e)}
+},true);
+// checkout + contact form only after login
+document.addEventListener('submit',function(e){
+ if(e.target.id==='aluma-checkout'||e.target.classList.contains('form-builder')){gate(e)}
+},true);
+// open saco when returning logged in
+if(location.hash==='#saco'){setTimeout(function(){var b=document.getElementById('aluma-saco');if(b)b.click()},900)}
+})();
+</script>
 </body></html>
 <style id="aluma-fix2">
 @media(min-width:64em){.header-container{width:100%!important}.mobile-menu{clip-path:none!important;height:auto!important;width:auto!important;left:auto!important;right:28px!important;top:24px!important;background:transparent!important;pointer-events:auto!important;overflow:visible!important}.mobile-menu nav{display:flex!important;flex-direction:row!important;gap:30px!important;align-items:center!important;padding:0!important;margin:0!important}.mobile-menu a{font-size:14px!important;line-height:1!important;color:var(--header-color,#1a1a1a)!important}.mobile-menu .locale-switcher-mobile{display:none!important}}
