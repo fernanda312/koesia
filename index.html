@@ -14150,3 +14150,7 @@ new MutationObserver(function(){document.querySelectorAll('[class*="iubenda"],[i
 <script id="aluma-fix4-js">
 (function(){function apply(){document.querySelectorAll('[style]').forEach(function(e){var st=e.getAttribute('style')||'';if(/matrix\(1,\s*0,\s*0,\s*0,/.test(st))e.style.transform='none';});var src=document.querySelector('.marquee-gallery img[alt="K_UP"]');document.querySelectorAll('.fullscreen-gallery__slide img').forEach(function(i){if(src&&(!i.naturalWidth||/SLIDERHERO/.test(i.getAttribute('src')||'')))i.src=src.src;});}apply();[700,1900,3200].forEach(function(t){setTimeout(apply,t);});})();
 </script>
+
+<style id="aluma-fix5">
+.marquee-gallery__thumb{height:120px!important;transform:none!important;clip-path:none!important;overflow:visible!important}.marquee-gallery__thumb img{height:100%!important;width:100%!important;object-fit:contain!important;transform:none!important;clip-path:none!important}
+</style>
