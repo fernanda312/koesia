@@ -14097,7 +14097,7 @@ document.querySelectorAll('[style]').forEach(function(e){var bg=e.style.backgrou
 <style id="aluma-fix">
 [class*="iubenda"],[id*="iubenda"],.tb-banner-overlay,.tb-banner-wrapper{display:none!important;visibility:hidden!important;pointer-events:none!important}
 img,picture,video{opacity:1!important;visibility:visible!important}
-.aluma-price{position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(20,18,16,.82);color:#f5efe6;font:600 12px/1.2 inherit;letter-spacing:.04em;padding:6px 9px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.aluma-price{display:none!important;position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(20,18,16,.82);color:#f5efe6;font:600 12px/1.2 inherit;letter-spacing:.04em;padding:6px 9px;border-radius:999px;pointer-events:none;white-space:nowrap}
 .aluma-price-inline{display:block;font-size:.82rem;font-weight:600;letter-spacing:.04em;margin-top:.35rem;opacity:.85}
 .marquee-gallery__thumb{position:relative!important}
 </style>
@@ -14114,12 +14114,7 @@ function clean(){
    if(/clip-path/.test(st))e.style.clipPath='none';
  });
  var v=document.querySelector('video'); if(v){v.muted=true;v.setAttribute('playsinline','');v.play&&v.play().catch(function(){})}
- // price on product thumbs/cards by alt
- document.querySelectorAll('img[alt^="K_"]').forEach(function(i){
-   var host=i.closest('button,a,figure,li,article,div'); if(!host||host.querySelector('.aluma-price'))return;
-   if(getComputedStyle(host).position==='static')host.style.position='relative';
-   var b=document.createElement('span');b.className='aluma-price';b.textContent=P[i.alt]||'desde 29.500 MT';host.appendChild(b);
- });
+ // sem selos sobrepostos: preco unico na legenda/nome
  // price under collection names (exact text nodes)
  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];
  while(walker.nextNode()){var t=walker.currentNode.nodeValue.trim();if(P[t])nodes.push([walker.currentNode,t])}
@@ -14189,3 +14184,12 @@ function apply(){
 apply();[700,1900,3200].forEach(function(t){setTimeout(apply,t)});
 })();
 </script>
+
+<style id="aluma-fix8">
+.the-header{mix-blend-mode:difference}
+.aluma-products{gap:28px 16px;margin:28px 0 8px}
+.aluma-product figcaption{flex-direction:column;gap:3px;padding-top:12px;font-size:12px}
+.aluma-product figcaption strong{font-size:13px;font-weight:600;letter-spacing:.03em;white-space:nowrap}
+.aluma-products--side{grid-template-columns:1fr 1fr;grid-column:1/-1;grid-row:auto;margin-top:32px}
+@media(min-width:64em){.aluma-products--side{grid-column:1/7;grid-row:4;margin-top:0}}
+</style>
