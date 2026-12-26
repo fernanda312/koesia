@@ -14099,7 +14099,7 @@ img,picture,video{opacity:1!important;visibility:visible!important}
 </style>
 <script id="aluma-fix-js">
 (function(){
-var P={'K_CODE':'desde 48.500 MT','K_ALIS':'desde 62.000 MT','K_UP':'desde 55.500 MT','K_ERN':'desde 58.000 MT','K_AIR':'desde 39.500 MT','K_LINE':'desde 44.000 MT','K_NOW':'desde 51.000 MT','K_LUX':'desde 36.500 MT','K_FLOW':'desde 33.000 MT','K_BUCLÈ':'desde 29.500 MT','K_BUCLE':'desde 29.500 MT','K_DOT':'desde 18.500 MT'};
+var P={'K_CODE':'desde 19.999 MT','K_ALIS':'desde 29.999 MT','K_UP':'desde 26.999 MT','K_ERN':'desde 28.499 MT','K_AIR':'desde 8.999 MT','K_LINE':'desde 22.999 MT','K_NOW':'desde 24.999 MT','K_LUX':'desde 16.999 MT','K_FLOW':'desde 14.999 MT','K_BUCLÈ':'desde 12.999 MT','K_BUCLE':'desde 12.999 MT','K_DOT':'desde 6.499 MT'};
 function clean(){
  document.querySelectorAll('[class*="iubenda"],[id*="iubenda"],.tb-banner-overlay,.tb-banner-wrapper').forEach(function(e){e.remove()});
  document.querySelectorAll('img').forEach(function(i){i.loading='eager';i.style.opacity='1';i.style.visibility='visible'});
@@ -14244,11 +14244,11 @@ function apply(){
  art.forEach(function(i,idx){if(urls[idx]&&i.src!==urls[idx]){i.src=urls[idx];i.removeAttribute('srcset');i.alt='Artesão negro a trabalhar na oficina'}});
  if(!document.querySelector('.aluma-products--dark')){
    var line=document.querySelector('.about-columns-block__subtitle-line');
-   if(line){var d=document.createElement('div');d.className='aluma-products aluma-products--dark';d.innerHTML=card('K_ALIS Poltrona','62.000 MT','K_ALIS')+card('K_ERN Sofá','58.000 MT','K_ERN')+card('K_FLOW Mesas','33.000 MT','K_FLOW')+card('K_DOT Mesa','18.500 MT','K_DOT');line.after(d);}
+   if(line){var d=document.createElement('div');d.className='aluma-products aluma-products--dark';d.innerHTML=card('K_ALIS Poltrona','29.999 MT','K_ALIS')+card('K_ERN Sofá','28.499 MT','K_ERN')+card('K_FLOW Mesas','14.999 MT','K_FLOW')+card('K_DOT Mesa','6.499 MT','K_DOT');line.after(d);}
  }
  if(!document.querySelector('.aluma-products--side')){
    var grid=document.querySelector('.text-images-about-block__grid');
-   if(grid){var d2=document.createElement('div');d2.className='aluma-products aluma-products--side';d2.innerHTML=card('K_LUX Mesa','36.500 MT','K_LUX')+card('K_BUCLÈ Mesa','29.500 MT','K_BUCLÈ');grid.appendChild(d2);}
+   if(grid){var d2=document.createElement('div');d2.className='aluma-products aluma-products--side';d2.innerHTML=card('K_LUX Mesa','16.999 MT','K_LUX')+card('K_BUCLÈ Mesa','12.999 MT','K_BUCLÈ');grid.appendChild(d2);}
  }
 }
 apply();[700,1900,3200].forEach(function(t){setTimeout(apply,t)});
